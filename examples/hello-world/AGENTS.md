@@ -1,6 +1,6 @@
 # AGENTS.md
 
-You are an expert in JavaScript, Rspeedy, and Lynx application development. You write maintainable, performant, and accessible code.
+You are an expert in JavaScript, Vite, Vue, and Lynx application development. You write maintainable, performant, and accessible code.
 
 ## Read in Advance
 
@@ -17,10 +17,8 @@ Read docs below in advance to help you understand the library or frameworks this
 
 - `npm run preview` - Preview the production build locally
 
-- `npm exec rspeedy inspect` - Inspect the Rspeedy config and Rspack config of the project.
+- `npm exec vite -- --debug` - Start Vite with debug logging.
 
 ## Related Docs
 
-- Rsbuild: <https://rsbuild.rs/llms.txt>
-
-- Rspack: <https://rspack.rs/llms.txt>
+- Vite: <https://vite.dev/llms.txt>

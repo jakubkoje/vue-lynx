@@ -69,8 +69,8 @@ export function applyOps(ops: unknown[]): void {
   if (len === 0) return;
 
   // Detect duplicate batch from double BG bundle evaluation.
-  // Each __init_card_bundle__ invocation gets a fresh webpack module cache, so
-  // ShadowElement.nextId resets to 2, producing the same element IDs.
+  // Each __init_card_bundle__ invocation gets a fresh module scope, so
+  // ShadowElement.nextId can reset to 2, producing the same element IDs.
   // If the first CREATE op targets an ID that already exists in our elements Map,
   // this is a duplicate batch — skip it entirely.
   if (len >= 3 && ops[0] === OP.CREATE) {

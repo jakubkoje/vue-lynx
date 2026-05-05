@@ -1,0 +1,104 @@
+[vue-lynx](index.mdx) / VueLynxApp
+
+# Interface: VueLynxApp
+
+A Vue Lynx application instance returned by [createApp](Function.createApp.mdx).
+
+## Indexable
+
+ \[`key`: `string`\]: `unknown`
+
+## Properties
+
+| Property | Type | Description | Defined in |
+| ------ | ------ | ------ | ------ |
+| `config` | `AppConfig` | The application-level configuration object (same as Vue's `app.config`). | [packages/vue-lynx/runtime/src/index.ts:86](https://github.com/Huxpro/vue-lynx/blob/f394bf2016958783848ffcd68aab99a90b6e6642/packages/vue-lynx/runtime/src/index.ts#L86) |
+
+## Methods
+
+### mount()
+
+```ts
+mount(): void
+```
+
+Mount the root component onto the Lynx page root.
+
+Unlike Vue on the web, there is no container selector — Lynx has a single
+page root and all content is always mounted there.
+
+#### Returns
+
+`void`
+
+#### Defined in
+
+[packages/vue-lynx/runtime/src/index.ts:78](https://github.com/Huxpro/vue-lynx/blob/f394bf2016958783848ffcd68aab99a90b6e6642/packages/vue-lynx/runtime/src/index.ts#L78)
+
+***
+
+### unmount()
+
+```ts
+unmount(): void
+```
+
+Unmount the application and clean up all components.
+
+#### Returns
+
+`void`
+
+#### Defined in
+
+[packages/vue-lynx/runtime/src/index.ts:80](https://github.com/Huxpro/vue-lynx/blob/f394bf2016958783848ffcd68aab99a90b6e6642/packages/vue-lynx/runtime/src/index.ts#L80)
+
+***
+
+### use()
+
+```ts
+use(plugin, ...options): VueLynxApp
+```
+
+Install a Vue plugin.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `plugin` | `unknown` |
+| ...`options` | `unknown`[] |
+
+#### Returns
+
+[`VueLynxApp`](Interface.VueLynxApp.mdx)
+
+#### Defined in
+
+[packages/vue-lynx/runtime/src/index.ts:82](https://github.com/Huxpro/vue-lynx/blob/f394bf2016958783848ffcd68aab99a90b6e6642/packages/vue-lynx/runtime/src/index.ts#L82)
+
+***
+
+### provide()
+
+```ts
+provide(key, value): VueLynxApp
+```
+
+Provide a value that can be injected by descendant components.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `unknown` |
+| `value` | `unknown` |
+
+#### Returns
+
+[`VueLynxApp`](Interface.VueLynxApp.mdx)
+
+#### Defined in
+
+[packages/vue-lynx/runtime/src/index.ts:84](https://github.com/Huxpro/vue-lynx/blob/f394bf2016958783848ffcd68aab99a90b6e6642/packages/vue-lynx/runtime/src/index.ts#L84)

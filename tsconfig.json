@@ -12,7 +12,8 @@
       "vue-lynx/internal/ops": ["./packages/vue-lynx/internal/src/ops.ts"],
       "vue-lynx/main-thread": ["./packages/vue-lynx/main-thread/src/entry-main.ts"],
       "vue-lynx/entry-background": ["./packages/vue-lynx/runtime/src/entry-background.ts"],
-      "vue-lynx/plugin": ["./packages/vue-lynx/plugin/src/index.ts"]
+      "vue-lynx/plugin": ["./packages/vue-lynx/plugin/src/vite.ts"],
+      "vue-lynx/plugin/vite": ["./packages/vue-lynx/plugin/src/vite.ts"]
     }
   }
 }

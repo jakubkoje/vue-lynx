@@ -19,16 +19,16 @@ import { runOnBackground } from './run-on-background-mt.js';
 
 const g = globalThis as Record<string, unknown>;
 
-// Expose SystemInfo on globalThis (the worklet-runtime reads it).
-// In React's main-thread bundle this is done by the generated snapshot code.
+// Expose SystemInfo on globalThis (the worklet runtime reads it).
+// In the upstream main-thread bundle this is done by generated snapshot code.
 g['SystemInfo'] = (typeof lynx !== 'undefined' && lynx.SystemInfo) ?? {};
 
 // Register runOnBackground as a global — extracted LEPUS worklet code calls it
 // as a bare identifier (the SWC transform generates `runOnBackground(_jsFnK)`).
 g['runOnBackground'] = runOnBackground;
 
-// The worklet-runtime (from @lynx-js/react) is bundled into this
-// main-thread entry by the vue-lynx plugin — it provides:
+// The Lynx worklet runtime is bundled into this main-thread entry by the
+// vue-lynx plugin. It provides:
 //   globalThis.runWorklet, globalThis.registerWorkletInternal,
 //   globalThis.lynxWorkletImpl (with Element class, Animation, etc.)
 
@@ -53,7 +53,7 @@ g['renderPage'] = function(_data: unknown): void {
   resetMainThreadState();
   const page = __CreatePage('0', 0);
   // Set global CSS scope on page so its style_sheet_manager_ is populated.
-  // This matches ReactLynx 3.0's root snapshot: __SetCSSId([__page], 0).
+  // This matches the root snapshot convention: __SetCSSId([__page], 0).
   __SetCSSId([page], 0);
   setPageUniqueId(__GetElementUniqueID(page));
   elements.set(PAGE_ROOT_ID, page);
@@ -76,6 +76,6 @@ g['vuePatchUpdate'] = function({ data }: { data: string }): void {
   applyOps(ops);
 };
 
-// Worklet registrations are included in this bundle via webpack's dependency
-// graph — user code on the MT layer is processed by worklet-loader-mt which
-// extracts registerWorkletInternal() calls per-entry.
+// Worklet registrations are included in this bundle through Vite's module
+// graph. User code on the MT layer is transformed to emit
+// registerWorkletInternal() calls per entry.

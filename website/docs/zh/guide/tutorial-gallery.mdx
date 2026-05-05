@@ -20,25 +20,25 @@
 
 在本指南中你会看到很多精美的图片。我们准备了一个示例图片包，你可以在[这里](https://lf-lynx.tiktok-cdns.com/obj/lynx-artifacts-oss-sg/lynx-website/download/Pictures.tar.gz)下载，用于你的项目中。
 
-你的 `lynx.config.ts` 应该是这样的：
+你的 `vite.config.ts` 应该是这样的：
 
-```ts title="lynx.config.ts"
-import { defineConfig } from '@lynx-js/rspeedy';
-import { pluginVueLynx } from 'vue-lynx/plugin';
+```ts title="vite.config.ts"
+import { defineConfig } from 'vite';
+import { pluginVueLynxVite } from 'vue-lynx/plugin/vite';
 
 export default defineConfig({
-  source: {
+  plugins: [
+    pluginVueLynxVite({
+      optionsApi: false,
+      enableCSSSelector: true,
+    }),
+  ],
+  lynx: {
     entry: {
       // We'll add entries here as we go
       ImageCard: './src/gallery/ImageCard/index.ts',
     },
   },
-  plugins: [
-    pluginVueLynx({
-      optionsApi: false,
-      enableCSSSelector: true,
-    }),
-  ],
 });
 ```
 
@@ -171,7 +171,7 @@ import '../gallery.css';
 这样可以确保你在跟随本教程时 UI 看起来很棒。
 
 :::info Lynx 中的样式方案
-Lynx 支持多种样式特性，包括全局样式、CSS Modules、内联样式、Sass、CSS 变量等！请参阅 [Rspeedy - 样式](https://lynxjs.org/next/rspeedy/styling)了解如何选择最适合你的样式配置。
+Lynx 支持多种样式特性，包括全局样式、CSS Modules、内联样式、Sass、CSS 变量等。Vue Lynx 会通过 Vite CSS 管线处理这些样式。
 :::
 
 ## 你的第一个组件：图片卡片

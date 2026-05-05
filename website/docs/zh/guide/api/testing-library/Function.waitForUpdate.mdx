@@ -1,0 +1,19 @@
+[vue-lynx/testing-library](index.mdx) / waitForUpdate
+
+# Function: waitForUpdate()
+
+```ts
+function waitForUpdate(): Promise<void>
+```
+
+Wait for all pending Vue reactive updates to flush through the pipeline.
+Use this after programmatic state changes (ref.value = X) that happen
+outside of event handlers.
+
+## Returns
+
+`Promise`\<`void`\>
+
+## Defined in
+
+[packages/testing-library/src/render.ts:103](https://github.com/Huxpro/vue-lynx/blob/f394bf2016958783848ffcd68aab99a90b6e6642/packages/testing-library/src/render.ts#L103)

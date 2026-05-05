@@ -11,7 +11,7 @@ import './imported.css'
     <text class="imported-title">Imported .css file</text>
     <text class="imported-desc">
       External CSS files with class selectors work via the
-      @lynx-js/css-extract-webpack-plugin pipeline.
+      Vite CSS pipeline.
     </text>
     <view class="imported-demo-box">
       <text class="imported-demo-text">This text should be teal if import works</text>

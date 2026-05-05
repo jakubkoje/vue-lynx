@@ -4,7 +4,7 @@
 
 /**
  * Worklet type definitions for cross-thread function dispatch.
- * Mirrors the types used by @lynx-js/react/worklet-runtime.
+ * Mirrors the types used by the vendored Lynx worklet runtime.
  */
 
 export interface JsFnHandle {

@@ -27,7 +27,7 @@ const packages = [
   {
     label: 'vue-lynx/plugin',
     dirName: 'plugin',
-    entryPoints: [path.join(repoRoot, 'packages/vue-lynx/plugin/src/index.ts')],
+    entryPoints: [path.join(repoRoot, 'packages/vue-lynx/plugin/src/vite.ts')],
     homepageFileName: 'index',
     showHomepageInSidebar: false,
   },
@@ -231,8 +231,7 @@ ${vueReexports.map(fmtRow).join('\n')}
 }
 
 /**
- * Rewrite the testing-library index.mdx with setup/usage docs,
- * modeled after @lynx-js/react/testing-library.
+ * Rewrite the testing-library index.mdx with setup/usage docs.
  */
 async function rewriteTestingLibraryIndex(outputDir: string) {
   const entries = await fs.readdir(outputDir, { withFileTypes: true });
@@ -250,7 +249,7 @@ async function rewriteTestingLibraryIndex(outputDir: string) {
 
 Vue Lynx Testing Library provides simple utilities for testing Vue 3 Lynx components in a Node.js environment. It renders components through the full dual-thread pipeline (Background Thread renderer → Main Thread native elements → JSDOM) so your tests exercise the same code path as production.
 
-> Inspired by [Vue Testing Library](https://testing-library.com/docs/vue-testing-library/intro/) and [@lynx-js/react/testing-library](https://lynxjs.org/api/reactlynx-testing-library/)
+> Inspired by [Vue Testing Library](https://testing-library.com/docs/vue-testing-library/intro/)
 
 For setup instructions and examples, see the [VueLynx Testing Library guide](/guide/testing-library).
 
@@ -323,7 +322,7 @@ for (const pkg of packages) {
 await rewriteVueLynxIndex(path.join(apiOutputDir, 'vue-lynx'));
 await rewriteTestingLibraryIndex(path.join(apiOutputDir, 'testing-library'));
 
-// Write sidebar JSON for rspress.config.ts to import
+// Write sidebar JSON for the website build to import
 await fs.writeFile(
   path.join(websiteRoot, 'api-sidebar.json'),
   `${JSON.stringify(sidebarGroups, null, 2)}\n`,

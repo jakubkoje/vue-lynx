@@ -8,11 +8,6 @@ This product contains code derived from or inspired by the following projects:
   Copyright Lynx Authors
   Files: runtime/src/run-on-background.ts, main-thread/src/run-on-background-mt.ts
 
-- Rsbuild (MIT)
-  https://github.com/web-infra-dev/rsbuild
-  Copyright 2023-present Bytedance, Inc. and its affiliates
-  Files: plugin/src/css.ts (normalizeCssLoaderOptions)
-
 - Vue.js (MIT)
   https://github.com/vuejs/core
   Copyright 2018-present Yuxi (Evan) You

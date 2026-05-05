@@ -1,0 +1,15 @@
+[vue-lynx/testing-library](index.mdx) / RenderResult
+
+# Interface: RenderResult
+
+## Indexable
+
+ \[`key`: `string`\]: `any`
+
+## Properties
+
+| Property | Type | Description | Defined in |
+| ------ | ------ | ------ | ------ |
+| `container` | `Element` | The JSDOM root element (page element) containing all rendered children. | [packages/testing-library/src/render.ts:23](https://github.com/Huxpro/vue-lynx/blob/f394bf2016958783848ffcd68aab99a90b6e6642/packages/testing-library/src/render.ts#L23) |
+| `unmount` | () => `void` | Unmount the current Vue app. | [packages/testing-library/src/render.ts:25](https://github.com/Huxpro/vue-lynx/blob/f394bf2016958783848ffcd68aab99a90b6e6642/packages/testing-library/src/render.ts#L25) |
+| `rerender` | (`component`: `Component`, `props`?: `Record`\<`string`, `unknown`\>) => [`RenderResult`](Interface.RenderResult.mdx) | Re-render with a new root component. | [packages/testing-library/src/render.ts:27](https://github.com/Huxpro/vue-lynx/blob/f394bf2016958783848ffcd68aab99a90b6e6642/packages/testing-library/src/render.ts#L27) |

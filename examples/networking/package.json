@@ -6,17 +6,19 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
-    "build": "rspeedy build",
-    "dev": "rspeedy dev"
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview"
   },
   "dependencies": {
+    "vue": "^3.5.0",
     "vue-lynx": "workspace:*",
     "@tanstack/vue-query": "^5.90.0"
   },
   "devDependencies": {
-    "@lynx-js/rspeedy": "^0.13.5",
-    "@rsbuild/plugin-vue": "^1.2.6",
-    "typescript": "^5.0.0"
+    "typescript": "^5.0.0",
+    "@vitejs/plugin-vue": "^6.0.6",
+    "vite": "^8.0.10"
   },
   "engines": {
     "node": ">=18"

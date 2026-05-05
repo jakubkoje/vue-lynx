@@ -50,8 +50,7 @@ export function applySetWorkletEvent(
   const el = elements.get(id);
   if (el) {
     // Native Lynx requires _workletType on the value to route the event
-    // to runWorklet() instead of publishEvent(). React sets this in
-    // workletEvent.ts:53 — we stamp it here on the MT side.
+    // to runWorklet() instead of publishEvent().
     ctx['_workletType'] = 'main-thread';
     __AddEvent(el, eventType, eventName, {
       type: 'worklet',
@@ -63,10 +62,8 @@ export function applySetWorkletEvent(
 /** SET_MT_REF: bind a MainThreadRef to a native element via worklet-runtime */
 export function applySetMtRef(id: number, refImpl: unknown): void {
   const el = elements.get(id);
-  // Store in workletRefMap so worklet-runtime can resolve _wvid -> element.
-  // The worklet-runtime's updateWorkletRef expects the ref to already exist
-  // in _workletRefMap (populated during React's hydration step). For Vue,
-  // we pre-register the ref before calling updateWorkletRef.
+  // Store in workletRefMap so the worklet runtime can resolve _wvid -> element.
+  // Vue pre-registers the ref before calling updateWorkletRef.
   if (el) {
     const impl = getWorkletImpl();
     if (impl?._refImpl) {

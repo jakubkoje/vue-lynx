@@ -2,11 +2,11 @@
   "name": "vue-lynx-plugin",
   "version": "0.1.0",
   "private": true,
-  "description": "Rsbuild / rspeedy plugin for Vue-Lynx (internal build target)",
+  "description": "Vite plugin for Vue-Lynx (internal build target)",
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
-    "build": "rslib build",
-    "dev": "rslib build --watch"
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch"
   }
 }

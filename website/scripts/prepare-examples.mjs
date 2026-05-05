@@ -2,7 +2,7 @@
  * Pre-build script that scans local examples and generates metadata + copies
  * source files to docs/public/examples/ for the <Go> component to consume.
  *
- * Replaces the lynx-website pattern of publishing @lynx-example/* npm packages.
+ * Replaces the hosted-example pattern of publishing @lynx-example/* npm packages.
  */
 
 import { execSync } from 'node:child_process';
@@ -83,13 +83,18 @@ function isTextFile(relPath) {
 }
 
 /**
- * Parse lynx.config.ts to extract entry points for templateFiles.
+ * Parse vite.config.ts to extract entry points for templateFiles.
  * Simple regex-based parser — good enough for the standard config format.
  */
 function parseEntries(configPath) {
   if (!fs.existsSync(configPath)) return [];
 
   const content = fs.readFileSync(configPath, 'utf-8');
+
+  const singleEntry = content.match(/entry:\s*['"]([^'"]+)['"]/);
+  if (singleEntry) {
+    return [{ name: 'main', entryPath: singleEntry[1] }];
+  }
 
   // Match entry object: entry: { 'name': './path', ... }
   const entryMatch = content.match(/entry:\s*\{([^}]+)\}/s);
@@ -130,8 +135,8 @@ function processExample(exampleName) {
   // Find preview image
   const previewImage = allFiles.find(isPreviewImage) || undefined;
 
-  // Parse entries from lynx.config.ts
-  const configPath = path.join(srcDir, 'lynx.config.ts');
+  // Parse entries from vite.config.ts
+  const configPath = path.join(srcDir, 'vite.config.ts');
   const entries = parseEntries(configPath);
 
   // Build templateFiles (pointing to expected bundle locations)
@@ -140,11 +145,6 @@ function processExample(exampleName) {
       name,
       file: `dist/${name}.lynx.bundle`,
     };
-    // Check if web bundle exists (rspeedy produces .web.bundle)
-    const webBundlePath = path.join(srcDir, `dist/${name}.web.bundle`);
-    if (fs.existsSync(webBundlePath)) {
-      entry.webFile = `dist/${name}.web.bundle`;
-    }
     return entry;
   });
 
@@ -213,7 +213,9 @@ const needsBuild = examples.some((example) =>
 
 if (needsBuild) {
   // Examples depend on vue-lynx (workspace:*), so build the lib first if needed
-  const libBuilt = fs.existsSync(path.join(REPO_ROOT, 'plugin/dist/index.js'));
+  const libBuilt = fs.existsSync(
+    path.join(REPO_ROOT, 'packages/vue-lynx/plugin/dist/vite.js'),
+  );
   if (!libBuilt) {
     console.info('Building vue-lynx library (required by examples)...');
     execSync('pnpm build', { cwd: REPO_ROOT, stdio: 'inherit' });

@@ -11,15 +11,14 @@
 ### 1. 安装依赖
 
 ```bash
-pnpm add -D tailwindcss@3 @lynx-js/tailwind-preset rsbuild-plugin-tailwindcss
+pnpm add -D tailwindcss@3 @lynx-js/tailwind-preset
 ```
 
 :::tip 需要 Tailwind v3
-`@lynx-js/tailwind-preset` 和 `rsbuild-plugin-tailwindcss` 需要 **Tailwind CSS v3**。Tailwind v4 采用了完全不同的架构，目前尚不支持。请确保你**没有**安装 `@tailwindcss/postcss` 或 `@tailwindcss/vite`——这些是 v4 专用的包，与 v3 配置不兼容。
+`@lynx-js/tailwind-preset` 当前期望使用 **Tailwind CSS v3**。Tailwind v4 使用不同的 PostCSS 包结构，所以请使用这里展示的 v3 `tailwindcss` 包。
 :::
 
-- **`@lynx-js/tailwind-preset`** — 一个 Tailwind 预设，用 Lynx 兼容的替代方案替换核心插件。详见[官方 Rspeedy 文档](https://lynxjs.org/rspeedy/styling.html#using-tailwind-css)。
-- **`rsbuild-plugin-tailwindcss`** — Tailwind CSS 的 Rsbuild 集成插件。
+- **`@lynx-js/tailwind-preset`** — 一个 Tailwind 预设，用 Lynx 兼容的替代方案替换核心插件。
 
 ### 2. 配置 Tailwind
 
@@ -45,20 +44,15 @@ export default {
 };
 ```
 
-### 4. 添加 Rsbuild 插件
+### 4. 配置 Vite
 
-```ts title="lynx.config.ts"
-import { defineConfig } from '@lynx-js/rspeedy';
-import { pluginTailwindCSS } from 'rsbuild-plugin-tailwindcss';
-import { pluginVueLynx } from 'vue-lynx/plugin';
+```ts title="vite.config.ts"
+import { defineConfig } from 'vite';
+import { pluginVueLynxVite } from 'vue-lynx/plugin/vite';
 
 export default defineConfig({
   plugins: [
-    pluginVueLynx(),
-    pluginTailwindCSS({
-      config: 'tailwind.config.ts',
-      exclude: [/[\\/]node_modules[\\/]/],
-    }),
+    pluginVueLynxVite(),
   ],
 });
 ```
@@ -229,7 +223,7 @@ function switchTheme(name) {
 | `tailwindcss` | 3.x | Tailwind v3 核心（同时也是 PostCSS 插件） |
 | `@tailwindcss/postcss` | 4.x | Tailwind **v4** PostCSS 插件——**与 v3 不兼容** |
 
-这两个不能共存。Lynx 生态（`@lynx-js/tailwind-preset`、`rsbuild-plugin-tailwindcss`）需要 **Tailwind v3**。
+这两个不能共存。Lynx Tailwind 预设期望使用 **Tailwind v3**。
 
 **修复：** 移除 v4 包和多余的 PostCSS 依赖：
 

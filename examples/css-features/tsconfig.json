@@ -6,7 +6,7 @@
     "strict": true,
     "jsx": "preserve",
     "skipLibCheck": true,
-    "types": ["vue-lynx/env"]
+    "types": ["@lynx-js/types"]
   },
   "include": ["src"]
 }

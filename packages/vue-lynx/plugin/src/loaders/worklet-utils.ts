@@ -6,12 +6,12 @@
  * Extract import statements that reference relative (local) paths.
  *
  * Converts named/default/namespace imports to side-effect-only imports
- * (`import './foo'`) to preserve webpack's dependency graph without
+ * (`import './foo'`) to preserve Vite's dependency graph without
  * executing user code or pulling in external packages.
  *
  * This is critical for the MT layer: entry files like `index.ts` may not
  * contain `'main thread'` directives themselves, but they import `.vue`
- * or `.ts` files that do. Without preserving these edges, webpack never
+ * or `.ts` files that do. Without preserving these edges, the Main Thread build never
  * reaches the files with worklet registrations.
  *
  * Vue sub-module imports (`?vue&type=template`, `?vue&type=style`) are
@@ -63,11 +63,8 @@ export function extractLocalImports(source: string): string {
  *
  * These imports reference modules whose code must be available on both
  * threads. The `with { runtime: 'shared' }` attribute is stripped and
- * the specifier is prefixed with `!!` (webpack inline loader syntax) to
- * skip all configured loaders — most importantly worklet-loader-mt,
- * which would otherwise strip the module's exports. rspack's native
- * TypeScript compilation still applies, so the shared module's code
- * is available as regular JS on the MT layer.
+ * the specifier is rewritten by the Vite plugin so the shared module remains
+ * available as regular JS on the MT layer.
  */
 export function extractSharedImports(source: string): string {
   // Match import statements containing `with { runtime: 'shared' }`.
@@ -80,8 +77,8 @@ export function extractSharedImports(source: string): string {
     const specifiers = match[1]!;
     const quote = match[2]!;
     const modulePath = match[3]!;
-    // Use `!!` with explicit `builtin:swc-loader` to skip all configured
-    // loaders (especially worklet-loader-mt) while keeping TS compilation.
+    // Keep the historical import shape. The Vite plugin treats this marker as
+    // a shared-runtime import before the module is emitted.
     imports.push(`import ${specifiers} from ${quote}!!builtin:swc-loader!${modulePath}${quote};`);
   }
   return imports.join('\n');

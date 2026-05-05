@@ -20,25 +20,25 @@ Check out the detailed [quick start](/guide/quick-start) doc that will guide you
 
 You'll see lots of beautiful images throughout this guide. We've put together a package of sample images you can download [here](https://lf-lynx.tiktok-cdns.com/obj/lynx-artifacts-oss-sg/lynx-website/download/Pictures.tar.gz) to use in your projects.
 
-Your `lynx.config.ts` should look like this:
+Your `vite.config.ts` should look like this:
 
-```ts title="lynx.config.ts"
-import { defineConfig } from '@lynx-js/rspeedy';
-import { pluginVueLynx } from 'vue-lynx/plugin';
+```ts title="vite.config.ts"
+import { defineConfig } from 'vite';
+import { pluginVueLynxVite } from 'vue-lynx/plugin/vite';
 
 export default defineConfig({
-  source: {
+  plugins: [
+    pluginVueLynxVite({
+      optionsApi: false,
+      enableCSSSelector: true,
+    }),
+  ],
+  lynx: {
     entry: {
       // We'll add entries here as we go
       ImageCard: './src/gallery/ImageCard/index.ts',
     },
   },
-  plugins: [
-    pluginVueLynx({
-      optionsApi: false,
-      enableCSSSelector: true,
-    }),
-  ],
 });
 ```
 
@@ -171,7 +171,7 @@ import '../gallery.css';
 This makes sure your UI looks great when you are following this tutorial.
 
 :::info Styling variations in Lynx
-Lynx supports a wide variety of styling features, including global styles, CSS Modules, inline styles, Sass, CSS variables, and more! Please refer to [Rspeedy - Styling](https://lynxjs.org/next/rspeedy/styling) for how to pick your best styling configurations.
+Lynx supports a wide variety of styling features, including global styles, CSS Modules, inline styles, Sass, CSS variables, and more. Vue Lynx routes these through the Vite CSS pipeline.
 :::
 
 ## Your First Component: An Image Card

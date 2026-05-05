@@ -29,7 +29,7 @@
 
 ### Patch Changes
 
-- 47a45f2: fix(main-thread): lower rslib syntax to es2019 for LEPUS compatibility
+- 47a45f2: fix(main-thread): lower package output syntax to es2019 for LEPUS compatibility
 - fix(dev): prebuild internal package before watch mode
 
   `pnpm dev` now runs `tsc` for `internal/` before starting watch mode, fixing failures on a clean clone.

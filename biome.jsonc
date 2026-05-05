@@ -19,6 +19,7 @@
       "coverage/**",
       "packages/testing-library/**",
       "packages/upstream-tests/**",
+      "packages/vue-lynx/plugin/vendor/**",
       "packages/create-vue-lynx/**",
       "examples/**",
       "website/**",

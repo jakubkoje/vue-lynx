@@ -5,7 +5,8 @@
     "outDir": "./dist",
     "rootDir": "./src",
     "strictNullChecks": true,
-    "strict": true
+    "strict": true,
+    "isolatedDeclarations": false
   },
   "include": ["src"]
 }

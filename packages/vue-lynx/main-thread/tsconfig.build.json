@@ -7,7 +7,9 @@
     "strictNullChecks": true,
     "strict": true,
     "noUnusedLocals": false,
-    "noUnusedParameters": false
+    "noUnusedParameters": false,
+    "target": "ES2019",
+    "isolatedDeclarations": false
   },
   "include": ["src"],
   "references": [

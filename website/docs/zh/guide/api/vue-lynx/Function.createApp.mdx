@@ -1,0 +1,35 @@
+[vue-lynx](index.mdx) / createApp
+
+# Function: createApp()
+
+```ts
+function createApp(rootComponent, rootProps?): VueLynxApp
+```
+
+Create a Vue Lynx application instance.
+
+## Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `rootComponent` | [`Component`](TypeAlias.Component.mdx) | The root Vue component |
+| `rootProps`? | `Record`\<`string`, `unknown`\> | Optional props to pass to the root component |
+
+## Returns
+
+[`VueLynxApp`](Interface.VueLynxApp.mdx)
+
+A [VueLynxApp](Interface.VueLynxApp.mdx) instance
+
+## Example
+
+```ts
+import { createApp } from 'vue-lynx';
+import App from './App.vue';
+
+createApp(App).mount();
+```
+
+## Defined in
+
+[packages/vue-lynx/runtime/src/index.ts:107](https://github.com/Huxpro/vue-lynx/blob/f394bf2016958783848ffcd68aab99a90b6e6642/packages/vue-lynx/runtime/src/index.ts#L107)
